@@ -1,0 +1,14 @@
+<html lang="en"  xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div th:if="${session.user}!= null">
+    <p th:text="${session.user.userCode}" />
+    <p th:text="${session.user.userName}" />
+    <p th:text="${session.user.userPassword}" />
+    <p th:text="${session.user.address}" />
+</div>
+</body>
+</html>

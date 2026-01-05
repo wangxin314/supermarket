@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>订单详情</title>
+    <link type="text/css" rel="stylesheet" th:href="@{/css/style.css}" />
+    <link type="text/css" rel="stylesheet" th:href="@{/css/public.css}" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/billview.js"></script>
+</head>
+<body>
+
+<div th:replace="head :: html"></div>
+
+<div class="right">
+    <div class="location">
+        <strong>你现在所在的位置是:</strong>
+        <span>订单管理页面 >> 订单详情页面</span>
+    </div>
+
+    <div class="providerView">
+        <!-- 基本信息 -->
+        <p><strong>订单编码：</strong><span th:text="${bill.billCode}">BJ_20240001</span></p>
+        <p><strong>商品名称：</strong><span th:text="${bill.productName}">茅台酒</span></p>
+        <p><strong>商品单位：</strong><span th:text="${bill.productUnit}">瓶</span></p>
+        <p><strong>商品数量：</strong><span th:text="${bill.productCount}">100</span></p>
+        <p><strong>总金额：</strong><span th:text="'¥' + ${bill.totalPrice}">¥50000.00</span></p>
+        <p><strong>支付状态：</strong>
+            <span th:if="${bill.isPayment == 1}" style="color: #52c41a;">已支付</span>
+            <span th:if="${bill.isPayment == 2}" style="color: #f5222d;">未支付</span>
+        </p>
+
+        <!-- 供应商信息 -->
+        <p><strong>供应商：</strong><span th:text="${bill.provider?.proName} ?: '无供应商信息'">北京三木堂商贸有限公司</span></p>
+        <p><strong>联系人：</strong><span th:text="${bill.provider?.proContact} ?: '无联系人信息'">张国强</span></p>
+        <p><strong>联系电话：</strong><span th:text="${bill.provider?.proPhone} ?: '无联系电话'">13566667777</span></p>
+        <p><strong>传真：</strong><span th:text="${bill.provider?.proFax} ?: '无传真信息'">010-58858787</span></p>
+        <p><strong>地址：</strong><span th:text="${bill.provider?.proAddress} ?: '无地址信息'">北京市丰台区育芳园北路</span></p>
+
+        <!-- 商品描述 -->
+        <p><strong>商品描述：</strong><span th:text="${bill.productDesc}">茅台酒是中国传统特产酒，与苏格兰威士忌、法国科涅克白兰地齐名的世界三大蒸馏名酒之一...</span></p>
+
+        <!-- 系统信息 -->
+        <p><strong>创建人：</strong><span th:text="${bill.createdBy}">1</span></p>
+        <p><strong>创建时间：</strong><span th:text="${#dates.format(bill.creationDate, 'yyyy-MM-dd HH:mm:ss')}">2024-01-15 10:30:00</span></p>
+        <p th:if="${bill.modifyBy != null}"><strong>修改人：</strong><span th:text="${bill.modifyBy}">2</span></p>
+        <p th:if="${bill.modifyDate != null}"><strong>修改时间：</strong><span th:text="${#dates.format(bill.modifyDate, 'yyyy-MM-dd HH:mm:ss')}">2024-01-16 14:20:00</span></p>
+
+        <!-- 返回按钮 -->
+        <div class="providerAddBtn">
+            <input type="button" id="back" name="back" value="返回">
+        </div>
+    </div>
+</div>
+</section>
+<div th:replace="foot :: html"></div>
+
+<script type="text/javascript" th:src="@{js/billmodify.js}"></script>
+</body>
+</html>

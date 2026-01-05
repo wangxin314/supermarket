@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>供应商详情</title>
+    <link type="text/css" rel="stylesheet" th:href="@{/css/style.css}" />
+    <link type="text/css" rel="stylesheet" th:href="@{/css/public.css}" />
+</head>
+<body>
+
+<div th:replace="head :: html"></div>
+
+<div class="right">
+    <div class="location">
+        <strong>你现在所在的位置是：</strong>
+        <span>供应商管理页面 >> 供应商详情页面</span>
+    </div>
+
+    <div class="providerView">
+        <!-- 基本信息 -->
+        <div class="view-section">
+            <h3>基本信息</h3>
+            <div class="view-row">
+                <div class="view-item">
+                    <label>供应商编码：</label>
+                    <span th:text="${provider.proCode}">-</span>
+                </div>
+                <div class="view-item">
+                    <label>供应商名称：</label>
+                    <span th:text="${provider.proName}">-</span>
+                </div>
+            </div>
+            <div class="view-row">
+                <div class="view-item">
+                    <label>联系人：</label>
+                    <span th:text="${provider.proContact}">-</span>
+                </div>
+                <div class="view-item">
+                    <label>联系电话：</label>
+                    <span th:text="${provider.proPhone}">-</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 联系信息 -->
+        <div class="view-section">
+            <h3>联系信息</h3>
+            <div class="view-row">
+                <div class="view-item">
+                    <label>传真：</label>
+                    <span th:text="${provider.proFax ?: '无'}">-</span>
+                </div>
+                <div class="view-item">
+                    <label>地址：</label>
+                    <span th:text="${provider.proAddress ?: '无'}">-</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 描述信息 -->
+        <div class="view-section">
+            <h3>供应商描述</h3>
+            <div class="view-desc">
+                <span th:text="${provider.proDesc ?: '暂无描述'}">-</span>
+            </div>
+        </div>
+
+        <!-- 操作按钮 -->
+        <div class="providerViewBtn">
+            <input type="button" id="back" name="back" value="返回" >
+        </div>
+    </div>
+</div>
+</section>
+<div th:replace="foot :: html"></div>
+<script type="text/javascript" th:src="@{js/providermodify.js}"></script>
+</body>
+</html>

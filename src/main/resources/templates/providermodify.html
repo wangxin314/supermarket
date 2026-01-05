@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>供应商修改</title>
+    <link type="text/css" rel="stylesheet" th:href="@{/css/style.css}" />
+    <link type="text/css" rel="stylesheet" th:href="@{/css/public.css}" />
+</head>
+<body>
+
+<div th:replace="head :: html"></div>
+
+<div class="right">
+    <div class="location">
+        <strong>你现在所在的位置是：</strong>
+        <span>供应商管理页面 >> 供应商修改页面</span>
+    </div>
+
+    <div class="providerAdd">
+        <form id="providerForm" name="providerForm" method="post" th:action="@{/providermodifysave}">
+            <input type="hidden" name="id" th:value="${provider.id}"/>
+
+            <!-- 供应商编码 -->
+            <div class="form-group">
+                <label for="proCode">供应商编码：</label>
+                <input type="text" name="proCode" id="proCode" th:value="${provider.proCode}" readonly>
+                <span class="validate-tip">* 系统生成，不可修改</span>
+            </div>
+
+            <!-- 供应商名称 -->
+            <div class="form-group">
+                <label for="proName">供应商名称：</label>
+                <input type="text" name="proName" id="proName" th:value="${provider.proName}" required>
+                <span class="validate-tip">* 必填项</span>
+            </div>
+
+            <!-- 联系人（必填） -->
+            <div class="form-group">
+                <label for="proContact">联系人：</label>
+                <input type="text" name="proContact" id="proContact" th:value="${provider.proContact}" required>
+                <span class="validate-tip"></span>
+            </div>
+
+            <!-- 联系电话（必填） -->
+            <div class="form-group">
+                <label for="proPhone">联系电话：</label>
+                <input type="text" name="proPhone" id="proPhone" th:value="${provider.proPhone}" required>
+                <span class="validate-tip"></span>
+            </div>
+
+            <!-- 传真（选填） -->
+            <div class="form-group">
+                <label for="proFax">传真：</label>
+                <input type="text" name="proFax" id="proFax" th:value="${provider.proFax}">
+                <span class="validate-tip">选填项</span>
+            </div>
+
+            <!-- 地址（选填） -->
+            <div class="form-group">
+                <label for="proAddress">地址：</label>
+                <input type="text" name="proAddress" id="proAddress" th:value="${provider.proAddress}">
+                <span class="validate-tip">选填项</span>
+            </div>
+
+            <!-- 供应商描述（选填） -->
+            <div class="form-group">
+                <label for="proDesc">供应商描述：</label>
+                <textarea name="proDesc" id="proDesc" rows="4" style="width: 300px;" th:text="${provider.proDesc}"></textarea>
+                <span class="validate-tip">选填项</span>
+            </div>
+
+            <!-- 操作按钮 -->
+            <div class="providerAddBtn">
+                <input type="button" name="save" id="save" value="保存" />
+                <input type="button" id="back" name="back" value="返回"/>
+            </div>
+        </form>
+    </div>
+</div>
+</section>
+<div th:replace="foot :: html"></div>
+
+
+<script type="text/javascript" th:src="@{/js/providermodify.js}"></script>
+</body>
+</html>

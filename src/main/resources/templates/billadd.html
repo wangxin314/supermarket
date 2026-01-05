@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>添加订单</title>
+    <link type="text/css" rel="stylesheet" th:href="@{/css/style.css}" />
+    <link type="text/css" rel="stylesheet" th:href="@{/css/public.css}" />
+</head>
+<body>
+
+<div th:replace="head :: html"></div>
+
+<div class="right">
+    <div class="location">
+        <strong>你现在所在的位置是:</strong>
+        <span>订单管理页面 >> 订单添加页面</span>
+    </div>
+
+    <div class="providerAdd">
+        <form id="billForm" name="userForm" th:action="@{/billaddsave}" method="post">
+
+            <div class="providerAdd">
+                <div class="info">基本信息<span class="required">*</span></div>
+                <div class="">
+                    <ul class="formInfo">
+                        <li>
+                            <label for="billCode">订单编码：</label>
+                            <input type="text" id="billCode" name="billCode"
+                                   th:value="${bill.billCode}"
+                                   placeholder="请输入订单编码" required />
+                            <span></span>
+                        </li>
+                        <li>
+                            <label for="productName">商品名称：</label>
+                            <input type="text" id="productName" name="productName"
+                                   th:value="${bill.productName}"
+                                   placeholder="请输入商品名称" required />
+                            <span></span>
+                        </li>
+                        <li>
+                            <label for="productUnit">商品单位：</label>
+                            <input type="text" id="productUnit" name="productUnit"
+                                   th:value="${bill.productUnit}"
+                                   placeholder="请输入商品单位" required />
+                            <span></span>
+                        </li>
+                        <li>
+                            <label for="productCount">商品数量：</label>
+                            <input type="text" id="productCount" name="productCount"
+                                   th:value="${bill.productCount}"
+                                   placeholder="请输入商品数量" required />
+                            <span></span>
+                        </li>
+                        <li>
+                            <label for="totalPrice">总金额：</label>
+                            <input type="text" id="totalPrice" name="totalPrice"
+                                   th:value="${bill.totalPrice}"
+                                   placeholder="请输入总金额" required />
+                            <span></span>
+                        </li>
+                        <li>
+                            <label for="isPayment">是否付款：</label>
+                            <select id="isPayment" name="isPayment">
+                                <option value="1">已付款</option>
+                                <option value="2" selected>未付款</option>
+                            </select>
+                        </li>
+                        <li>
+                            <label for="providerId">供应商：</label>
+                            <!-- 修正：使用正确的name属性 -->
+                            <select id="providerId" name="providerId" required>
+                                <option value="0">请选择</option>
+                                <!-- 静态供应商列表作为备用 -->
+                                <option th:each="provider : ${providers}"
+                                        th:value="${provider.id}"
+                                        th:text="${provider.proName}">
+                                </option>
+                            </select>
+                            <span></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 商品描述 -->
+            <div class="providerAdd">
+                <div class="info">商品描述</div>
+                <div class="">
+                    <textarea id="productDesc" name="productDesc"
+                              th:text="${bill.productDesc}"
+                              placeholder="请输入商品描述"
+                              style="width: 80%; height: 100px;"></textarea>
+                </div>
+            </div>
+
+            <!-- 按钮组 -->
+            <div class="providerAddBtn">
+                <input type="button" id="add" value="保存" />
+                <input type="button" id="back" value="返回" />
+            </div>
+        </form>
+    </div>
+</div>
+</section>
+<div th:replace="foot :: html"></div>
+<script type="text/javascript" th:src="@{/js/jquery-1.8.3.min.js}"></script>
+<script type="text/javascript" th:src="@{/js/common.js}"></script>
+<script type="text/javascript" th:src="@{/calendar/WdatePicker.js}"></script>
+<script th:src="@{/js/billadd.js}"></script>
+</body>
+</html>

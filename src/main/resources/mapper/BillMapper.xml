@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.wangxin.dao.BillMapper">
+
+    <resultMap id="BillResultMap" type="com.wangxin.domain.Bill">
+        <id property="id" column="id"/>
+
+        <association property="provider" javaType="com.wangxin.domain.Provider">
+            <id property="id" column="provider_id"/>
+        </association>
+    </resultMap>
+
+    <select id="queryBillByUserCode" resultMap="BillResultMap" parameterType="map">
+        SELECT
+        b.id,
+        b.billCode,
+        b.productName,
+        b.productDesc,
+        b.productUnit,
+        b.productCount,
+        b.totalPrice,
+        b.isPayment,
+        b.providerId,
+        p.id as provider_id,
+        p.proCode,
+        p.proName,
+        p.proContact,
+        p.proPhone,
+        p.proAddress,
+        p.proFax
+        FROM smbms_bill b
+        LEFT JOIN smbms_provider p ON b.providerId = p.id
+        <where>
+            <if test="productName != null and productName != ''">
+                AND b.productName LIKE CONCAT('%', #{productName}, '%')
+            </if>
+            <if test="proContact != null and proContact != ''">
+                AND p.proContact LIKE CONCAT('%', #{proContact}, '%')
+            </if>
+        </where>
+        ORDER BY b.id DESC
+    </select>
+    <select id="getBillview" resultType="Bill">
+        SELECT
+        b.id,
+        b.billCode,
+        b.productName,
+        b.productDesc,
+        b.productUnit,
+        b.productCount,
+        b.totalPrice,
+        b.isPayment,
+        b.createdBy,
+        b.creationDate,
+        b.modifyBy,
+        b.modifyDate,
+        b.providerId,
+        <!-- 供应商信息 -->
+        p.id as 'provider.id',
+        p.proCode as 'provider.proCode',
+        p.proName as 'provider.proName',
+        p.proDesc as 'provider.proDesc',
+        p.proContact as 'provider.proContact',
+        p.proPhone as 'provider.proPhone',
+        p.proAddress as 'provider.proAddress',
+        p.proFax as 'provider.proFax',
+        p.createdBy as 'provider.createdBy',
+        p.creationDate as 'provider.creationDate'
+        FROM smbms_bill b
+        LEFT JOIN smbms_provider p ON b.providerId = p.id
+        WHERE b.id = #{id}
+    </select>
+    <update id="billmodify" parameterType="Bill">
+        UPDATE smbms_bill
+        SET
+        productName = #{productName},
+        productUnit = #{productUnit},
+        productCount = #{productCount},
+        totalPrice = #{totalPrice},
+        isPayment = #{isPayment},
+        productDesc = #{productDesc},
+        modifyBy = #{modifyBy},
+        modifyDate = #{modifyDate}
+        WHERE id = #{id}
+    </update>
+    <delete id="billdelete" parameterType="int">
+        DELETE FROM smbms_bill WHERE id = #{id}
+    </delete>
+    <insert id="billadd" parameterType="Bill">
+        INSERT INTO smbms_bill (
+            billCode,
+            productName,
+            productUnit,
+            productCount,
+            totalPrice,
+            isPayment,
+            providerId,
+            productDesc,
+            createdBy,
+            creationDate,
+            modifyBy,
+            modifyDate
+        ) VALUES (
+                     #{billCode},
+                     #{productName},
+                     #{productUnit},
+                     #{productCount},
+                     #{totalPrice},
+                     #{isPayment},
+                     #{providerId},
+                     #{productDesc},
+                     #{createdBy},
+                     #{creationDate},
+                     #{modifyBy},
+                     #{modifyDate}
+                 )
+    </insert>
+
+    <delete id="batchDelete">
+        delete from smbms_bill
+        where id in
+        (<foreach collection="ids" item="id" separator=",">
+        #{id}
+    </foreach>)
+    </delete>
+</mapper>

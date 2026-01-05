@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>订单管理</title>
+    <link type="text/css" rel="stylesheet" th:href="@{/css/style.css}" />
+    <link type="text/css" rel="stylesheet" th:href="@{/css/public.css}" />
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+</head>
+<body>
+
+<div th:replace="head :: html"></div>
+
+<div class="right">
+    <div class="location">
+        <strong>你现在所在的位置是:</strong>
+        <span>订单管理页面</span>
+    </div>
+    <div class="search">
+        <form method="get" th:action="@{/billlist}">
+            <input type="hidden" name="pageNum" id="pageNum" th:value="${pageInfo.pageNum}" />
+            <input type="hidden" id="totalPageCount" th:value="${pageInfo.pages}" />
+            <span>产品名称：</span>
+            <input type="text" name="productName" th:value="${productName}" placeholder="请输入产品名称">
+
+            <span>供应商联系人：</span>
+            <input type="text" name="proContact" th:value="${proContact}" placeholder="请输入供应商联系人">
+
+            <input value="查 询" type="submit" id="searchbutton">
+            <a th:href="@{/billadd}">添加订单</a>
+            <a href="javascript:;" id="batchDeleteBtn">批量删除</a>
+        </form>
+    </div>
+
+    <!-- 订单列表 -->
+    <table class="providerTable" cellpadding="0" cellspacing="0">
+        <tr class="firstTr">
+            <th width="5%"><input type="checkbox" id="selectAll"></th>
+            <th width="10%">订单号</th>
+            <th width="10%">产品名称</th>
+            <th width="10%">产品类型</th>
+            <th width="10%">产品数量</th>
+            <th width="10%">总价</th>
+            <th width="10%">供应商名称</th>
+            <th width="10%">供应商地址</th>
+            <th width="30%">操作</th>
+        </tr>
+        <tr th:each="bill : ${pageInfo.list}">
+            <td>
+                <input type="checkbox" name="billCheckbox" class="billCheckbox" th:value="${bill.id}">
+            </td>
+            <td>
+                <span th:text="${bill.billCode}"></span>
+            </td>
+            <td>
+                <span th:text="${bill.productName}"></span>
+            </td>
+            <td>
+                <span th:text="${bill.productDesc}"></span>
+            </td>
+            <td>
+                <span th:text="${bill.productCount}"></span>
+            </td>
+            <td>
+                <span th:text="${bill.totalPrice}"></span>
+            </td>
+            <td>
+                <span th:text="${bill.provider?.proContact} ?: '无供应商'"></span>
+            </td>
+            <td>
+                <span th:text="${bill.provider?.proAddress} ?: '无地址'"></span>
+            </td>
+            <td>
+                <span><a href="javascript:;" class="viewBill" th:attr="billid=${bill.id}"><img th:src="@{/images/read.png}" alt="查看" title="查看"/></a></span>
+                <span><a href="javascript:;" class="modifyBill" th:attr="billid=${bill.id}"><img th:src="@{/images/xiugai.png}" alt="修改" title="修改"/></a></span>
+                <span><a href="javascript:;" class="deleteBill" th:attr="billid=${bill.id}, billcc=${bill.billCode}"><img th:src="@{/images/schu.png}" alt="删除" title="删除"/></a></span>
+            </td>
+        </tr>
+    </table>
+
+    <!-- 分页控件 -->
+    <div class="page-bar">
+        <p>当前 <span th:text="${pageInfo.pageNum}"></span> 页,总 <span th:text="${pageInfo.pages}"></span> 页,共 <span th:text="${pageInfo.total}"></span> 条记录</p>
+        <a th:href="@{/billlist}">首页</a>
+        <a th:href="@{/billlist(pageNum=${pageInfo.hasPreviousPage}?${pageInfo.prePage}:1)}">上一页</a>
+        <a th:href="@{/billlist(pageNum=${pageInfo.hasNextPage}?${pageInfo.nextPage}:${pageInfo.pages})}">下一页</a>
+        <a th:href="@{/billlist(pageNum=${pageInfo.pages})}">尾页</a>
+
+        <span class="page-go-form">
+            <label>跳转至</label>
+            <input type="text" name="inputPage" id="inputPage" class="page-key" />页
+            <button type="button" class="page-btn" onClick='jump_to(document.forms[0],document.getElementById("inputPage").value)'>GO</button>
+        </span>
+    </div>
+</div>
+</section>
+<div th:replace="foot :: html"></div>
+
+<!-- 删除确认对话框 -->
+<div class="zhezhao"></div>
+<div class="remove" id="removeBi">
+    <div class="removerChid">
+        <h2>提示</h2>
+        <div class="removeMain">
+            <p>你确定要删除该订单吗？</p>
+            <a href="javascript:void(0);" id="yes">确定</a>
+            <a href="javascript:void(0);" id="no">取消</a>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" th:src="@{/js/billlist.js}"></script>
+<script type="text/javascript" th:src="@{js/rollpage.js}"></script>
+</body>
+</html>

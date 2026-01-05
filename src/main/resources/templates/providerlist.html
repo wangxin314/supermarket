@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>供应商管理</title>
+    <link type="text/css" rel="stylesheet" th:href="@{/css/style.css}" />
+    <link type="text/css" rel="stylesheet" th:href="@{/css/public.css}" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+<div th:replace="head :: html"></div>
+
+<div class="right">
+    <div class="location">
+        <strong>你现在所在的位置是:</strong>
+        <span>供应商管理页面</span>
+    </div>
+
+    <div class="search">
+        <form method="get" th:action="@{/providerlist}">
+            <input type="hidden" name="pageNum" id="pageNum" th:value="${pageInfo.pageNum}" />
+            <input type="hidden" id="totalPageCount" th:value="${pageInfo.pages}" />
+            <span>供应商联系人：</span>
+            <input type="text" name="proContact" th:value="${proContact}" placeholder="请输入供应商联系人">
+            <input value="查 询" type="submit" id="searchbutton">
+            <a th:href="@{/provideradd}">添加供应商</a>
+
+            <a href="javascript:;" id="batchDeleteBtn">批量删除</a>
+        </form>
+    </div>
+
+    <!-- 供应商列表 -->
+    <table class="providerTable" cellpadding="0" cellspacing="0">
+        <tr class="firstTr">
+            <th width="5%"><input type="checkbox" id="selectAll"></th>
+            <th width="10%">供应商编码</th>
+            <th width="20%">供应商名称</th>
+            <th width="10%">联系人</th>
+            <th width="20%">联系电话</th>
+            <th width="10%">地址</th>
+            <th width="30%">操作</th>
+        </tr>
+        <tr th:each="provider : ${pageInfo.list}">
+            <td>
+                <input type="checkbox" name="providerCheckbox" class="providerCheckbox" th:value="${provider.id}">
+            </td>
+            <td><span th:text="${provider.proCode}"></span></td>
+            <td><span th:text="${provider.proName}"></span></td>
+            <td><span th:text="${provider.proContact}"></span></td>
+            <td><span th:text="${provider.proPhone}"></span></td>
+            <td><span th:text="${provider.proAddress}"></span></td>
+            <td>
+                <span><a class="viewProvider" href="javascript:;" th:proid="${provider.id}"><img th:src="@{/images/read.png}" alt="查看" title="查看"/></a></span>
+                <span><a class="modifyProvider" href="javascript:;" th:proid="${provider.id}"><img th:src="@{/images/xiugai.png}" alt="修改" title="修改"/></a></span>
+                <span><a class="deleteProvider" href="javascript:;" th:proid="${provider.id}" th:proname="${provider.proName}"><img th:src="@{/images/schu.png}" alt="删除" title="删除"/></a></span>
+            </td>
+        </tr>
+
+    </table>
+
+    <!-- 分页控件 -->
+    <div class="page-bar">
+        <p>当前 <span th:text="${pageInfo.pageNum}"></span> 页,总 <span th:text="${pageInfo.pages}"></span> 页,共 <span th:text="${pageInfo.total}"></span> 条记录</p>
+
+        <a th:href="@{/providerlist}">首页</a>
+        <a th:href="@{/providerlist(pageNum=${pageInfo.hasPreviousPage}?${pageInfo.prePage}:1)}">上一页</a>
+        <a th:href="@{/providerlist(pageNum=${pageInfo.hasNextPage}?${pageInfo.nextPage}:${pageInfo.pages})}">下一页</a>
+        <a th:href="@{/providerlist(pageNum=${pageInfo.pages})}">尾页</a>
+
+        <span class="page-go-form">
+            <label>跳转至</label>
+            <input type="text" name="inputPage" id="inputPage" class="page-key" />页
+            <button type="button" class="page-btn" onClick='jump_to(document.forms[0],document.getElementById("inputPage").value)'>GO</button>
+        </span>
+    </div>
+</div>
+</section>
+<!-- 删除确认对话框 -->
+<div class="zhezhao"></div>
+<div class="remove" id="removeProv">
+    <div class="removerChid">
+        <h2>提示</h2>
+        <div class="removeMain">
+            <p>你确定要删除该供应商吗？</p>
+            <a href="#" id="yes">确定</a>
+            <a href="#" id="no">取消</a>
+        </div>
+    </div>
+</div>
+
+<div th:replace="foot :: html"></div>
+<script type="text/javascript" th:src="@{js/providerlist.js}"></script>
+<script type="text/javascript" th:src="@{js/rollpage.js}"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>修改密码</title>
+    <link type="text/css" rel="stylesheet" th:href="@{/css/style.css}" />
+    <link type="text/css" rel="stylesheet" th:href="@{/css/public.css}" />
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<!--    <style>-->
+<!--        .providerAdd {-->
+<!--            width: 500px;-->
+<!--            margin: 20px auto;-->
+<!--            padding: 20px;-->
+<!--            background: #fff;-->
+<!--            border-radius: 5px;-->
+<!--            box-shadow: 0 0 10px rgba(0,0,0,0.1);-->
+<!--        }-->
+
+<!--        .form-group {-->
+<!--            margin-bottom: 20px;-->
+<!--            display: flex;-->
+<!--            align-items: center;-->
+<!--        }-->
+
+<!--        .form-group label {-->
+<!--            width: 120px;-->
+<!--            text-align: right;-->
+<!--            margin-right: 10px;-->
+<!--            font-weight: bold;-->
+<!--        }-->
+
+<!--        .form-group input[type="password"] {-->
+<!--            width: 200px;-->
+<!--            padding: 8px;-->
+<!--            border: 1px solid #ddd;-->
+<!--            border-radius: 3px;-->
+<!--        }-->
+
+<!--        .validate-tip {-->
+<!--            margin-left: 10px;-->
+<!--            font-size: 12px;-->
+<!--            min-width: 200px;-->
+<!--        }-->
+
+<!--        .providerAddBtn {-->
+<!--            text-align: center;-->
+<!--            margin-top: 30px;-->
+<!--        }-->
+
+<!--        .providerAddBtn input[type="button"] {-->
+<!--            background: #1890ff;-->
+<!--            color: white;-->
+<!--            border: none;-->
+<!--            padding: 8px 20px;-->
+<!--            border-radius: 3px;-->
+<!--            cursor: pointer;-->
+<!--            margin: 0 10px;-->
+<!--        }-->
+<!--    </style>-->
+
+    <!-- 只引入jQuery，JS代码保持独立 -->
+</head>
+<body>
+
+<div th:replace="head :: html"></div>
+
+<div class="right">
+    <div class="location">
+        <strong>你现在所在的位置是：</strong>
+        <span>用户管理页面 >> 修改密码页面</span>
+    </div>
+
+    <div class="providerAdd">
+        <form id="userForm" method="post" th:action="@{/pwdmodifysave}">
+            <input type="hidden" name="id" th:value="${user.id}"/>
+
+            <div class="form-group">
+                <label for="oldpassword">旧密码：</label>
+                <input type="password" name="oldpassword" id="oldpassword" placeholder="请输入原密码" required>
+                <span class="validate-tip">*</span>
+            </div>
+
+            <div class="form-group">
+                <label for="newpassword">新密码：</label>
+                <input type="password" name="userPassword" id="newpassword" placeholder="请输入新密码" required>
+                <span class="validate-tip">*</span>
+            </div>
+
+            <div class="form-group">
+                <label for="rnewpassword">确认新密码：</label>
+                <input type="password" name="rnewpassword" id="rnewpassword" placeholder="请再次输入新密码" required>
+                <span class="validate-tip">*</span>
+            </div>
+
+            <div class="providerAddBtn">
+                <input type="button" id="save" value="保存" />
+                <input type="button" id="back" value="返回" onclick="history.back()" />
+            </div>
+        </form>
+    </div>
+</div>
+</section>
+<div th:replace="foot :: html"></div>
+
+<!-- 引入独立的JS文件 -->
+<script type="text/javascript" th:src="@{/js/pwdmodify.js}"></script>
+</body>
+</html>

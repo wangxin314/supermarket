@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>修改订单</title>
+    <link type="text/css" rel="stylesheet" th:href="@{/css/style.css}" />
+    <link type="text/css" rel="stylesheet" th:href="@{/css/public.css}" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script th:src="@{/js/common.js}"></script>
+    <script th:src="@{/js/billmodify.js}"></script>
+</head>
+<body>
+
+<div th:replace="head :: html"></div>
+
+<div class="right">
+    <div class="location">
+        <strong>你现在所在的位置是:</strong>
+        <span>订单管理页面 >> 订单修改页面</span>
+    </div>
+
+    <div class="providerAdd">
+        <form id="billForm" th:action="@{/billmodifysave}" method="post">
+            <!-- 隐藏域，传递订单ID -->
+            <input type="hidden" id="id" name="id" th:value="${bill.id}" />
+            <input type="hidden" id="pid" th:value="${bill.providerId}" />
+
+            <!-- 基本信息 -->
+            <div class="providerAdd">
+                <div class="info">基本信息<span class="required">*</span></div>
+                <div class="">
+                    <ul class="formInfo">
+                        <li>
+                            <label for="billCode">订单编码：</label>
+                            <input type="text" id="billCode" name="billCode" th:value="${bill.billCode}" readonly="readonly" />
+                            <span></span>
+                        </li>
+                        <li>
+                            <label for="productName">商品名称：</label>
+                            <input type="text" id="productName" name="productName" th:value="${bill.productName}" placeholder="商品名称"/>
+                            <span></span>
+                        </li>
+                        <li>
+                            <label for="productUnit">商品单位：</label>
+                            <input type="text" id="productUnit" name="productUnit" th:value="${bill.productUnit}" placeholder="商品单位"/>
+                            <span></span>
+                        </li>
+                        <li>
+                            <label for="productCount">商品数量：</label>
+                            <input type="text" id="productCount" name="productCount" th:value="${bill.productCount}" placeholder="商品数量"/>
+                            <span></span>
+                        </li>
+                        <li>
+                            <label for="totalPrice">总金额：</label>
+                            <input type="text" id="totalPrice" name="totalPrice" th:value="${bill.totalPrice}" placeholder="总金额"/>
+                            <span></span>
+                        </li>
+                        <li>
+                            <label for="isPayment">是否付款：</label>
+                            <select id="isPayment" name="isPayment">
+                                <option value="1" th:selected="${bill.isPayment == 1}">已付款</option>
+                                <option value="2" th:selected="${bill.isPayment == 2}">未付款</option>
+                            </select>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 供应商信息（只读显示） -->
+            <div class="providerAdd">
+                <div class="info">供应商信息</div>
+                <div class="">
+                    <ul class="formInfo">
+                        <li>
+                            <label>供应商名称：</label>
+                            <span class="readonly-info" th:text="${bill.provider?.proName} ?: '无供应商信息'">北京三木堂商贸有限公司</span>
+                        </li>
+                        <li>
+                            <label>供应商地址：</label>
+                            <span class="readonly-info" th:text="${bill.provider?.proAddress} ?: '无地址信息'">北京市丰台区育芳园北路</span>
+                        </li>
+                        <li>
+                            <label>联系人：</label>
+                            <span class="readonly-info" th:text="${bill.provider?.proContact} ?: '无联系人'">张国强</span>
+                        </li>
+                        <li>
+                            <label>联系电话：</label>
+                            <span class="readonly-info" th:text="${bill.provider?.proPhone} ?: '无联系电话'">13566667777</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 商品描述 -->
+            <div class="providerAdd">
+                <div class="info">商品描述</div>
+                <div class="">
+                    <textarea id="productDesc" name="productDesc" th:text="${bill.productDesc}" placeholder="请输入商品描述"></textarea>
+                </div>
+            </div>
+
+            <!-- 按钮组 -->
+            <div class="providerAddBtn">
+                <input type="button" id="save" value="保存" />
+                <input type="button" id="back" value="返回" />
+            </div>
+        </form>
+    </div>
+</div>
+</section>
+<div th:replace="foot :: html"></div>
+
+</body>
+</html>
